@@ -16,11 +16,9 @@
 
 
 
-##***********##
-## 1. Set up ## -------------------------------------------------------------------------------------------------------------------------------
-##***********##
-
-# rm(list=ls())
+###############.
+## 1. Set up ## ----------------------------------------------------------------
+###############.
 
 ## Read in the other files
 # static objects must be after data and optional edits
@@ -33,23 +31,21 @@ source("6_plots_and_aesthetics.R")
 
 
 
-##*******************##
-## 2. User Interface ## -------------------------------------------------------------------------------------------------------------------------------
-##*******************##
+#######################.
+## 2. User Interface ## --------------------------------------------------------
+#######################.
 
 ui <- fluidPage(
   
   # Navigation bar
-  navbarPage(#title = "Arid Zone Monitoring", # title for the title bar
-             
-             title = actionLink("page_title", "Arid Zone Monitoring"),
+  navbarPage(title = actionLink("page_title", "Arid Zone Monitoring"),
              id = "nav", selected = NULL, collapsible = TRUE, 
-             theme = shinytheme("flatly"), # theme - edited using css
+             theme = shinytheme("flatly"), # theme - edited using the css in the script 6_plots_and_aesthetics
              windowTitle = "Arid Zone Monitoring", # title for the website  in the internet browser
              
              tags$head(tags$style(css)),
              
-             ### 1. Home page -------------------------------------------------------------------------------------------------------------
+             ### 1. Home page --------------------------------------------------
              tabPanel("Home",
                       icon = icon("home"),
                       img(src = 'images/banner/P5200815_Naomi Indigo.jpg', align = "left", width = '100%', height = 'auto'),
@@ -148,7 +144,7 @@ ui <- fluidPage(
              
              
              
-             ### 2. Survey sites  ---------------------------------------------------------------------------------------------------------
+             ### 2. Survey sites  ----------------------------------------------
              tabPanel("What was surveyed?",
                       icon = icon("compass"),
                       img(src = 'images/banner/P5200812_Naomi Indigo.jpg', align = "left", width = '100%', height = 'auto'),
@@ -160,13 +156,13 @@ ui <- fluidPage(
                                #actionButton("survey_report", h4("Read the full report (coming soon)"))
                                actionButton(inputId = 'survey_report', label = h4("Read the full report"),  onclick ="window.open('https://www.nespthreatenedspecies.edu.au/publications-and-tools/arid-zone-monitoring-project-report', '_blank')")
                                
-                               ),
+                        ),
                         
                         column(2,
                                #actionButton("survey_report2", h4("Read the summary report (coming soon)"))
                                actionButton(inputId = 'survey_sumreport', label = h4("Read the summary report"),  onclick ="window.open('https://www.nespthreatenedspecies.edu.au/publications-and-tools/arid-zone-monitoring-project-summary', '_blank')")
-                        
-                               ),
+                               
+                        ),
                         column(1)
                       ),
                       br(),
@@ -177,7 +173,7 @@ ui <- fluidPage(
                                   
                                   
                                   
-                                  #### 2.1 Where -------------------------------------------------------------------------------------------
+                                  #### 2.1 Where -------------------------------
                                   
                                   tabPanel(h3("Where?"),
                                            
@@ -196,7 +192,7 @@ ui <- fluidPage(
                                              )
                                            ),
                                            
-                                          
+                                           
                                            
                                            h3("Bringing the data together"),
                                            survey_dataset,
@@ -246,12 +242,11 @@ ui <- fluidPage(
                                            
                                   ), # close tabPanel
                                   
-                                  #### 2.2 What -------------------------------------------------------------------------------------------
+                                  #### 2.2 What --------------------------------
                                   
                                   tabPanel(h3("What?"),
                                            
-                                           #div(helpText(survey_effort), style = "font-size: 25px;"),
-                                          
+                                           
                                            br(),
                                            fluidRow(
                                              column(9,
@@ -303,7 +298,7 @@ ui <- fluidPage(
                                   ), # close tabpanel
                                   
                                   
-                                  #### 2.3 When -------------------------------------------------------------------------------------------
+                                  #### 2.3 When --------------------------------
                                   
                                   tabPanel(h3("When?"),
                                            
@@ -352,8 +347,7 @@ ui <- fluidPage(
                                                     
                                                     img(src = 'images/landscape/Ngurrara recording data_Hamsini Biljani copy.jpg', align = "left", width = '100%', height = 'auto'),
                                                     div(p("Ngurrara rangers. Image credit: Hamsini Biljani"), style = "font-size: 12px;")
-                                                    # img(src = 'images/landscape/Arid Zone Monitoring 2_Nico.jpg', align = "left", width = '100%', height = 'auto'),
-                                                    # div(p("Image credit: Nicolas Rakotopare"), style = "font-size: 12px;")
+                                                    
                                              ),
                                              column(3,
                                                     
@@ -370,7 +364,7 @@ ui <- fluidPage(
                                            br()
                                   ),
                                   
-                                  #### 2.4 Who -------------------------------------------------------------------------------------------
+                                  #### 2.4 Who ---------------------------------
                                   
                                   tabPanel(h3("Who?"),
                                            fluidRow(
@@ -419,7 +413,7 @@ ui <- fluidPage(
              
              
              
-             ### 3. Results ---------------------------------------------------------------------------------------------------------
+             ### 3. Results ----------------------------------------------------
              tabPanel("What did we find?",
                       icon = icon("paw"),
                       
@@ -429,7 +423,7 @@ ui <- fluidPage(
                       tabsetPanel(id = "tab_results",
                                   
                                   
-                                  #### 3.1 Search by place ------------------------------------------------------------------------------------------------
+                                  #### 3.1 Search by place ---------------------
                                   
                                   tabPanel(h3("Search by a place"), value = "result_place",
                                            
@@ -456,7 +450,7 @@ ui <- fluidPage(
                                            br()
                                   ),
                                   
-                                  #### 3.2 Animals records of detections ------------------------------------------------------------------------------------------------
+                                  #### 3.2 Animals records of detections -----------------------
                                   tabPanel(h3("Animal records"), value = "result_all",
                                            
                                            br(),
@@ -504,13 +498,13 @@ ui <- fluidPage(
                                   ), # close tab panel
                                   
                                   
-                                  #### 3.3 Factsheets ------------------------------------------------------------------------------------------------
+                                  #### 3.3 Factsheets --------------------------
                                   tabPanel(h3("Animal factsheets"), value = "animals",
                                            
                                            br(),
                                            
-                                           ##### 3.3.1 Top of page -----------------------------------------------------------------------------------------------------------------
-                                          
+                                           ##### 3.3.1 Top of page -------------
+                                           
                                            fluidRow(
                                              
                                              column(4, wellPanel(
@@ -528,7 +522,7 @@ ui <- fluidPage(
                                              
                                              column(8,
                                                     uiOutput("animal_mainimage")
-                                                    )
+                                             )
                                            ), # close fluid row
                                            
                                            h1(uiOutput("animal_name"), style = "margin-top: 0px;"), ## HEERE-
@@ -544,7 +538,7 @@ ui <- fluidPage(
                                            tabsetPanel(id = "tab_detect",
                                                        
                                                        
-                                                       ##### 3.3.2 Detection -----------------------------------------------------------
+                                                       ##### 3.3.2 Detection -------------------------------------
                                                        tabPanel(h3("Where were they found?"), value = "detection",
                                                                 
                                                                 fluidRow(
@@ -580,7 +574,7 @@ ui <- fluidPage(
                                                        ),
                                                        
                                                        
-                                                       ##### 3.3.3 SDM -----------------------------------------------------------
+                                                       ##### 3.3.3 SDM ---------------------------------------
                                                        tabPanel(h3("Where else might they be?"), value = "SDM",
                                                                 
                                                                 fluidRow(
@@ -604,7 +598,7 @@ ui <- fluidPage(
                                                        
                                                        
                                                        
-                                                       ##### 3.3.4 Tracks and scats -----------------------------------------------------------
+                                                       ##### 3.3.4 Tracks and scats --------------------
                                                        tabPanel(h3("Tracks and signs"), value = "signs",
                                                                 uiOutput("animal_signs"),
                                                                 br(),
@@ -624,7 +618,7 @@ ui <- fluidPage(
                                                        
                                                        
                                                        
-                                                       ##### 3.3.5 Similar animals -----------------------------------------------------------
+                                                       ##### 3.3.5 Similar animals ---------------------
                                                        tabPanel(h3("Similar animals"), value = "similar",
                                                                 
                                                                 uiOutput("animal_similaranimals_text"),
@@ -639,7 +633,7 @@ ui <- fluidPage(
                                                        
                                                        
                                                        
-                                                       ##### 3.3.6 More information -----------------------------------------------------------
+                                                       ##### 3.3.6 More information --------------------
                                                        tabPanel(h3("Learn more"), value = "information",
                                                                 
                                                                 htmlOutput("factsheet_link_species"),
@@ -666,7 +660,7 @@ ui <- fluidPage(
              
              
              
-             ### 4. Monitoring -------------------------------------------------------------------------------------------------------------
+             ### 4. Monitoring -------------------------------------------------
              tabPanel("How to monitor?",
                       icon = icon("search"),
                       
@@ -675,7 +669,7 @@ ui <- fluidPage(
                       
                       tabsetPanel(id = "tab_monitor",
                                   
-                                  #### 4.1 Designing track-based surveys  ----------------------------------------------------------------------------------------------------
+                                  #### 4.1 Designing track-based surveys  -------------------
                                   tabPanel(h3("Designing track-based surveys"),
                                            value = "monitor_method",
                                            #helpText(monitor_overview),
@@ -734,12 +728,7 @@ ui <- fluidPage(
                                   
                                   
                                   
-                                  
-                                  
-                                  
-                                  
-                                  
-                                  #### 4.2 Data collection ----------------------------------------------------------------------------------------------------
+                                  #### 4.2 Data collection ---------------------
                                   tabPanel(h3("Data collection"),
                                            value = "monitor_data",
                                            
@@ -767,7 +756,7 @@ ui <- fluidPage(
                                                              p(monitor_meth3, tags$a(href = "https://onlinelibrary.wiley.com/doi/full/10.1111/emr.12543", " E.g. by the Kanyirninpa Jukurrpa Indigenous rangers.")), # Link to Anja's paper
                                                              br()
                                                       )
-                                                    ),# close fluid row
+                                                    ), # close fluid row
                                                     
                                                     
                                                     h3("Looking for animal signs on the road/driving track:"),
@@ -815,8 +804,8 @@ ui <- fluidPage(
              
              
              
-             ### 5. More information --------------------------------------------------------------------
-             tabPanel("More Information", icon = icon("info"),
+             ### 5. More information -------------------------------------------
+             tabPanel("More information", icon = icon("info"),
                       img(src = 'images/banner/P1100031_banner Janna.jpg', align = "left", width = '100%', height = 'auto'),
                       div(p("Looking for tracks near Uluru. Image credit: Jaana Dielenberg"), style = "font-size: 12px;"),
                       br(),
@@ -856,9 +845,9 @@ ui <- fluidPage(
                         column(11, offset = 1,
                                p("•	AZM Monitoring design for track-based surveys"),
                                p("•	AZM Summary - Designing a monitoring program for South Australia"),
-                               p("•	Detailed example of how to design a regional monitoring program (coming soon)"),
-                               p("•	Detailed example of the design of a national monitoring program (coming soon)"),
-                               p("•	Detailed analysis of features that affect detectability (coming soon)")
+                               p("•	Detailed example of how to design a regional monitoring program"),
+                               p("•	Detailed example of the design of a national monitoring program"),
+                               p("•	Detailed analysis of features that affect detectability")
                         )
                       ),
                       br(),
@@ -877,60 +866,75 @@ ui <- fluidPage(
                       
                       #### 5.2 Publications and more infor
                       h3("Further reading"),
-                      p(tags$a(href = "https://doi.org/10.1111/cobi.13373", "Skroblin, A., Carboon, T., Bidu, G., Chapman, N., Miller, M., Taylor, K., Taylor, W., Game, E.T. and Wintle, B.A., (2021)."),"Including indigenous knowledge in species distribution modeling for increased ecological insights. Conservation Biology, 35(2), 587-597."),
-                      p(tags$a(href = "https://books.google.com.au/books/about/Tales_in_the_Sand.html?id=ts-MQQAACAAJ&redir_esc=y", " Moseby, K.E., Nano, T. and Southgate, R. (2009)."),"Tales in the Sand: A guide to identifying arid zone fauna using spoor and other signs. Ecological Horizons, South Australia."),
-                      p(tags$a(href = "https://books.google.com.au/books?hl=en&lr=&id=n1lHDwAAQBAJ&oi=fnd&pg=PP1&dq=Monitoring+Threatened+Species+and+Ecological+Communities&ots=WiUBiVtimB&sig=S3sEYUTaKMEcs7vjZscVIwtYdeA&redir_esc=y#v=onepage&q=Monitoring%20Threatened%20Species%20and%20Ecological%20Communities&f=false", "Legge, S., Lindenmayer, D. B., Robinson, N., Scheele, B., Southwell, D., and Wintle, B. (2018)."),"'Monitoring Threatened Species and Ecological Communities.' CSIRO Publishing: Melbourne, Australia."),
-                      p(tags$a(href = "https://doi.org/10.1111/cobi.13178", "Leiper, I., Zander, K. K., Robinson, C. J., Carwadine, J., Moggridge, B. J., and Garnett, S. T. (2018)."), "Quantifying current and potential contributions of Australian indigenous peoples to threatened species management. Conservation Biology 32, 1038-1047."),
-                     
-                      br(),
+                      # p(tags$a(href = "https://doi.org/10.1111/cobi.13373",
+                      # "Skroblin, A., Carboon, T., Bidu, G., Chapman, N., Miller, M., Taylor, K., Taylor, W., Game, E.T. and Wintle, B.A., (2021). Including indigenous knowledge in species distribution modeling for increased ecological insights. Conservation Biology, 35(2), 587-597.")),
+                      #                       
+                      # p(tags$a(href = "https://doi.org/10.1016/j.biocon.2024.110872",
+                      # "Geyle, H. M., Young, A. R., Murphy, B. P., Dickman, C. R., Schlesinger, C., Dixon, K. M., Moore, H., Legge, S., Silcock, J., Indigo, N., Dziminski, M., Greatwich, B., Newsome, T.M., Paltridge, R., Southgate, R., Arkinstall, C., Bradley, K., Central Land Council Rangers, Jacket, N., Kanyirninpa Jukurrpa Rangers, Karajarri Rangers, Kiwirrkurra Rangers, Kimberley Land Council Land and Sea Management
+                      # Unit, Moore, D., Ngurrara Rangers, Parna Ngururrpa Aboriginal Corporation, Nyangumarta Rangers, Nyikina Mangala Rangers, Skroblin, A., Southwell, D.M., Tait, L., Webeck, K., Wiluna Martu Ranger, Yawuru Country Managers & Banks, S. (2025). Declines in greater bilby (",
+                      # em("Macrotis lagotis", .noWS = "outside"),
+                      # ") geographic range and realised niche are best explained by the invasive red fox (",
+                      # em("Vulpes vulpes", .noWS = "outside"),
+                      # "). Biological Conservation, 302, 110872.")),
                       
+                      p(tags$a(href = "https://doi.org/10.1111/cobi.13373",
+                               "Skroblin, A. et al. (2021). Including indigenous knowledge in species distribution modeling for increased ecological insights. Conservation Biology, 35(2), 587-597.")),
+                      p(tags$a(href = "https://doi.org/10.1002/eap.2762", "Southwell, D.M. et al. (2023). Designing a large‐scale track‐based monitoring program to detect changes in species distributions in arid A ustralia. Ecological Applications, 33(2), e2762.")),
+                      p(tags$a(href = "https://doi.org/10.1071/WR24070", "Legge, S. et al. (2024). The Arid Zone Monitoring Project: combining Indigenous ecological expertise with scientific data analysis to assess the potential of using sign-based surveys to monitor vertebrates in the Australian deserts. Wildlife Research, 51(9), WR24070.")),
+                      p(tags$a(href = "https://doi.org/10.1016/j.biocon.2024.110872",
+                               "Geyle, H. M. et al.  (2025). Declines in greater bilby (", em("Macrotis lagotis", .noWS = "outside"), ") geographic range and realised niche are best explained by the invasive red fox (", em("Vulpes vulpes", .noWS = "outside"), "). Biological Conservation, 302, 110872.")),
                       
-                      
-                      #### 5.3 Contact
-                      h3("Contact us"),
-                      p(paste("For more information or enquiries, please contact", contact_name, "on", contact_email)),
-                      
-                      
-                      
-                      
-                      #### 5.4 Logos, Funding, Collaborators
-                      
-                      fluidRow(
-                        column(3,
-                               br(),
-                               img(src = 'images/portrait/P5200833_Naomi Indigo.jpg', align = "right", width = '100%', height = 'auto'),
-                               div(p("Antara-Sandy Bore Indigenous Protected Area. Image credit: Naomi Indigo"), style = "font-size: 12px;")
-                        ),
-                        column(9,
-                               
-                               h3("Acknowledgements"),
-                               acknowledgements1,
-                               br(),
-                               br(),
-                               acknowledgements2,
-                               br(),
-                               br(),
-                               acknowledgements3)
-                      ), # close fluidrow
-                      br(),
-                      br(),
-                      
-                      div(tags$img(src = "Logos_Extended.jpg", width = "90%"), style = "text-align: center;")
-             ),
+                      # p(tags$a(href = "https://doi.org/", "")), # Use this structure to add more
+                      p(tags$a(href = "https://books.google.com.au/books/about/Tales_in_the_Sand.html?id=ts-MQQAACAAJ&redir_esc=y", " Moseby, K.E., Nano, T. and Southgate, R. (2009). Tales in the Sand: A guide to identifying arid zone fauna using spoor and other signs. Ecological Horizons, South Australia.")),
+                      p(tags$a(href = "https://books.google.com.au/books?hl=en&lr=&id=n1lHDwAAQBAJ&oi=fnd&pg=PP1&dq=Monitoring+Threatened+Species+and+Ecological+Communities&ots=WiUBiVtimB&sig=S3sEYUTaKMEcs7vjZscVIwtYdeA&redir_esc=y#v=onepage&q=Monitoring%20Threatened%20Species%20and%20Ecological%20Communities&f=false", "Legge, S., Lindenmayer, D. B., Robinson, N., Scheele, B., Southwell, D., and Wintle, B. (2018). 'Monitoring Threatened Species and Ecological Communities.' CSIRO Publishing: Melbourne, Australia.")),
+             p(tags$a(href = "https://doi.org/10.1111/cobi.13178", "Leiper, I., Zander, K. K., Robinson, C. J., Carwadine, J., Moggridge, B. J., and Garnett, S. T. (2018). Quantifying current and potential contributions of Australian indigenous peoples to threatened species management. Conservation Biology 32, 1038-1047.")),
              
-             navbarMenu(("Share"),
-                        
-                        icon = icon("share-alt"),
-                        
-                        # Twitter
-                        tabPanel(tags$a(href = paste0('https://twitter.com/intent/tweet?url=', website_url , ' &text=', website_message), icon("twitter"), "Twitter" )),
-                        
-                        # LinkedIn
-                        tabPanel(tags$a(href = paste0('http://www.linkedin.com/shareArticle?mini=true&url=', website_url,' &title=', website_message), icon("linkedin"), "LinkedIn" ))
-                        
-             )# close navbar2
+             br(),
              
-  ) # close navbar
+             
+             
+             #### 5.3 Contact
+             h3("Contact us"),
+             p(paste("For more information or enquiries, please contact", contact_name, "on", contact_email)),
+             
+             
+             #### 5.4 Logos, Funding, Collaborators
+             fluidRow(
+               column(3,
+                      br(),
+                      img(src = 'images/portrait/P5200833_Naomi Indigo.jpg', align = "right", width = '100%', height = 'auto'),
+                      div(p("Antara-Sandy Bore Indigenous Protected Area. Image credit: Naomi Indigo"), style = "font-size: 12px;")
+               ),
+               column(9,
+                      
+                      h3("Acknowledgements"),
+                      acknowledgements1,
+                      br(),
+                      br(),
+                      acknowledgements2,
+                      br(),
+                      br(),
+                      acknowledgements3)
+             ), # close fluidrow
+             br(),
+             br(),
+             
+             div(tags$img(src = "Logos_Extended.jpg", width = "90%"), style = "text-align: center;")
+  ),
+  
+  navbarMenu(("Share"),
+             
+             icon = icon("share-alt"),
+             
+             # Twitter
+             tabPanel(tags$a(href = paste0('https://twitter.com/intent/tweet?url=', website_url , ' &text=', website_message), icon("twitter"), "Twitter" )),
+             
+             # LinkedIn
+             tabPanel(tags$a(href = paste0('http://www.linkedin.com/shareArticle?mini=true&url=', website_url,' &title=', website_message), icon("linkedin"), "LinkedIn" ))
+             
+  )# close navbar2
+  
+) # close navbar
 ) # close fluidpage
 
 
