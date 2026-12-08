@@ -11,14 +11,14 @@
 #
 # Script aim: Functions to support shiny app
 
-year_to_decade <- function(vect){
-  if(vect <= 1989){
+year_to_decade <- function(vect) {
+  if (vect <= 1989) {
     d <- "1980s"
-  } else if(vect > 1989 && vect < 2000){
+  } else if (vect > 1989 && vect < 2000) {
     d <- "1990s"
-  } else if(vect > 1999 && vect < 2010){
+  } else if (vect > 1999 && vect < 2010) {
     d <- "2000s"
-  } else if(vect > 2009) {
+  } else if (vect > 2009) {
     d <- "2010s"
   } else {
     d <- NA
@@ -60,7 +60,7 @@ text_to_code <- function(message){
 #' @examples
 #' df <- data.frame(region  = c("Melbourne", "Geelong", "Sydney"), jurisdiction = c("Victoria", "Victoria", "New South Wales"))
 #' list_reg_by_jur(data  = df)
-list_sp_by_category <- function(data){
+list_sp_by_category <- function(data) {
 
   # empty list that the options will end up in
   sp_list_by_category <- c()
@@ -70,13 +70,13 @@ list_sp_by_category <- function(data){
 
     
     # For loop to create a list of the regions with the jurisdictions as the names
-    for(i in 1:length(j)){
+    for (i in 1:length(j)) {
       
       # the categories
       sp_l <- unique(data$Common_name[data$category == j[i]])
       
       # in case there is only 1 element in the list
-      if(length(sp_l)==1) {
+      if (length(sp_l) == 1) {
         sp_l2 <-  c(sp_l, "-" = sp_l)
       } else {
         sp_l2 <- sp_l
@@ -119,11 +119,9 @@ list_sp_by_category2 <- function(data, grouping_category, name_in_list){
       select(cn) %>%
       distinct() %>%
       pull()
-      
-      
     
     # in case there is only 1 element in the list
-    if(length(sp_l) == 1) {
+    if (length(sp_l) == 1) {
       sp_l2 <-  c(sp_l, "-" = sp_l)
     } else {
       sp_l2 <- sp_l
@@ -158,19 +156,3 @@ start_empty <- function(variable){
     onInitialize = I('function() { this.setValue(""); }')
   )
 }
-# 
-# 
-# empty_plot <- function(folder, image_path, image_number){
-#   
-# }
-# # TO DO - turn this into a function
-# if (length(list.files(folder)) < image_number) {
-#   tags$img(src = "blank.png", width = "100%")
-# } else if (length(list.files(folder)) == image_number) {
-#   # Files
-#   f <- list.files(folder)[image_number]
-#   p <- file.path(RV$path_signs, f)
-#   
-#   # Image
-#   tags$img(src = file.path(p), width = "100%") 
-# }

@@ -11,7 +11,6 @@
 #
 # Script aim: Load static object, images and videos
 
-# library(dplyr)
 
 # Objects 
 decades <- c( #"All" = "All",
@@ -35,19 +34,6 @@ list_sp_factsheet <- list_sp_by_category2(data = sp_data, grouping_category = "c
 
 list_sp_types <- sort(unique(sp_data$category))
 
-
-
-# results_sp # <-  Presence absence dataset, common.name
-# unique(df_P_nodate$common.name) # need to replace all . and _ with a space when loading in as the options
-
 # Social media
 website_url <- text_to_code(website_url_clean)
 website_message <- text_to_code(website_message_clean)
-
-
-
-
-# Images
-
-# Videos
-

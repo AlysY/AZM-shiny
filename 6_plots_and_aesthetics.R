@@ -12,7 +12,7 @@
 # Script aim: Creating the plotting and aesthetic elements fo
 
 
-# Colours ------------------------------------------------------------------------------------------------------------------
+# Colours ----------------------------------------------------------------------
 
 ## NESP TSR hub colours
 # main green colour  #387469
@@ -38,7 +38,7 @@
 
 
 
-## Colour palette ------------------------------------------------------------------------------------------------------------------
+## Colour palette --------------------------------------------------------------
 # The spare colours are commented out
 # if new categories are added in the data, need to add them to the colour palette
 
@@ -89,6 +89,14 @@ css <- HTML("body {font-size: 16px;
             line-height: 1.2;}
             
             a {color: #000000;}
+            
+              
+            .navbar-default .navbar-brand a,
+            .navbar-default .navbar-brand a:hover,
+            .navbar-default .navbar-brand a:focus {
+              color: #ffffff;
+              text-decoration: none;
+            }
             
             .nav-tabs>li.active>a, .nav-tabs>li.active>a:hover, .nav-tabs>li.active>a:focus {color: #387469;
             border: 3px solid #ecf0f1;

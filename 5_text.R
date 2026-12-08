@@ -11,11 +11,6 @@
 #
 # Script aim: Text within the shiny app
 
-#   div(p("Image credit: Ellen Ryan Colton"), style = "font-size: 15px;"),
-
-#   img(src = 'images/banner/Banner APY 2 ha plot tracking Anpuru-19_Ellen Ryan_Colton.jpg', align = "left", width = '100%', height = 'auto'),
-#   div(p("Image credit: Ellen Ryan Colton"), style = "font-size: 15px;"),
-
 
 # Landing page --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 acknowledgement_of_Country <- "This work was undertaken on the lands of many Indigenous groups and in collaboration with many Indigenous people. We acknowledge these Traditional Owners and their ongoing custodianship of Country, and pay respect to their past & present Elders."
@@ -177,46 +172,3 @@ monitor_road1 <- "If the 2 ha plot is near a track, keep the search area off the
 monitor_datacol1 <- "Different methods (2 ha plot vs transect) can be accommodated in analyses that collate data from many people and groups, but differences in data recording fields, and inconsistencies in data quality, can be a real problem. Streamlining data collection to a core set of fields that are recorded consistently makes it much easier to combine track-based data from many different people and groups. To that end, the Arid Zone Monitoring project worked with several tracking experts to design a standard data recording sheet that could be used nationally, regardless of the track-based survey method used."
 
 monitor_datacol2 <- "For enquiries or information about where to send datasheets and photos, please contact Arid Zone Monitoring by emailing AridZoneMonitoring@gmail.com ."
-
-# # Where to survey?
-# monitor_where1 <- " If the monitoring objective is to survey or monitor trends in a common and widespread species, then put sites across a wide area. To survey or monitor trends in species that are less common or have small distributions, concentrate some sites within the range of this species, but make sure some other sites are also located outside the range. "
-# 
-# monitor_where2 <- " If the monitoring objective is to learn about how fire influences presence of species, then sites should be split across regions of different fire frequencies or severities, to allow for comparison. "
-# 
-# monitor_where3 <- " To follow trends over time, and in some designs that aim to understand management effectiveness, you need to revisit the same sites over time. "
-# 
-# # How many sites are needed?
-# # To detect trends over time
-# monitor_quantity1 <- " This depends on how common species are, and how sensitive you want the monitoring program to be. More sites will be needed to detect smaller declines or to detect declines in rarer species, while fewer sites will be needed to detect larger declines, or declines in more common species."
-# 
-# # For a regional or national monitoring programme
-# monitor_quantity2 <- "About 200 sites are needed overall to have a high chance at detecting moderate (~30%) declines for most species. These sites could be spread across several IPAs, national parks, and other properties, so that any one group doesn’t need to do all the work."
-# 
-# # For a monitoring change at the property or IPA scale
-# monitor_quantity3 <- "Sampling at least 30 sites (but preferably 50), stratified across the main habitat types, should pick up changes in the detections of most species. If there are rare species that are targets for the survey, you may need extra sites clustered in the area where that species occurs – your team may use exiting species distribution maps to determine where this is in the survey area."
-# 
-# # To detect the effects of management
-# monitor_quantity4 <- " The number of sites needed depends on how big an effect you expect the management to make: fewer sites will be needed to detect a bigger effect."
-# 
-# 
-# # How often to survey?
-# 
-# monitor_times1 <- " To describe trends over time, or across management contrasts, you should revisit the same sites. If you keep going to different places each year, changes between years could be something to do with the change in sites, and not related to time or management."
-# 
-# monitor_times2 <- " Monitoring your sites every year is ideal but is rarely feasible, so aim to revisit sites at least twice in five years. If you are interested in changes of a species with a small population, you should survey sites in its range more often than that. A rotating sampling design can be useful, for example, where you sample 30 sites each year from a larger set of 60 sites, so every individual site gets sampled once every two years. "
-# 
-# monitor_times3 <- " If you would like to know more about how to design your own track-based survey, head to the AZM report."
-# 
-# 
-# 
-# 
-# ## data collection
-# monitor_datasheet1 <- "There are several variations of track-based surveys being used across Australia, although the most common standardised method is a 2 ha sand plot survey (sometimes called a sign survey, track survey, 2 hectare plot, cybertracker survey or Tracks App survey). The 2 ha sand plot survey consists of observers searching a 2 ha area for signs of animal presence and recording information about the habitat or tracking conditions."
-# 
-# monitor_datasheet2 <- "If you would like to assist with recording valuable information about desert animals, you should collect data using the track-based datasheet. These data fields are relevant nationally and represent key variables that can be collected consistently at a high quality."
-# 
-# monitor_datasheet3 <- "For inquiries or information about where to send datasheets and photos, please contact Arid Zone Monitoring by emailing trackingaustralia@gmail.com or the Atlas of Living Australia. Your data can then be added to the national database on arid zone fauna."
-# 
-# monitor_datasheet4 <- " We worked with tracking experts to develop a standard data recording template for track-based surveys, with advice on data collection, that can be used anywhere across Australia. We used 2 ha sand plots and other standardised sampling types, as well as incidental observations. This report may support the development of coordinated regional and national monitoring programmes on your country. "
-# 
-

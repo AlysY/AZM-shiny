@@ -25,7 +25,7 @@
 # must install leafpop
 
 
-# Set up ------------------------------------------------------------------
+# Set up -----------------------------------------------------------------------
 
 ## Load packages
 library(shiny)       # to run Shiny
@@ -52,7 +52,7 @@ Longlat_crs <- st_crs("+proj=longlat +datum=WGS84")
 
 
 
-# Data --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# Data -------------------------------------------------------------------------
 
 
 ## National PA dataset - cleaned
@@ -85,7 +85,7 @@ dataprov <- read.csv("www/data/DataProvider_SpeciesList.csv")
 
 
 
-# Spatial data ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# Spatial data -----------------------------------------------------------------
 
 ## Australia
 Aus <- st_read("www/data/spatial/Aus.gpkg") %>%
@@ -112,11 +112,6 @@ sf_sites <- st_read("www/data/spatial/AZM_survey_sites.gpkg") %>%
 
 
 ## detections over time
-# sf_decade_80 <- st_read("www/data/AZM_survey_decade_80.gpkg")
-# sf_decade_8090 <- st_read("www/data/AZM_survey_decade_80_90.gpkg")
-# sf_decade_809000 <- st_read("www/data/AZM_survey_decade_80_90_00.gpkg")
-# sf_decade_80900010 <- st_read("www/data/AZM_survey_decade_80_90_00_10.gpkg")
-
 sf_decade_1980 <- st_read("www/data/spatial/AZM_survey_decade_80.gpkg")
 sf_decade_1990 <- st_read("www/data/spatial/AZM_survey_decade_90.gpkg")
 sf_decade_2000 <- st_read("www/data/spatial/AZM_survey_decade_00.gpkg")
