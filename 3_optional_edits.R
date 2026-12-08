@@ -14,7 +14,7 @@
 # Contact ----------------------------------------------------------------------
 # Contact person's name
 contact_name <- "Sarah Legge" 
-contact_email <- "AridZoneMonitoring@gmail.com"
+contact_email <- "sarahmarialegge@gmail.com"
 
 # Social media -----------------------------------------------------------------
 # Share to social media URL
